@@ -1,0 +1,73 @@
+/*
+ * Design tokens. The only place where colours are defined; everything else uses these names.
+ * --accent, --accent-2, --accent-ink and --tone are set by lib/theme.ts from the chosen palette or custom colour.
+ */
+:root {
+  color-scheme: dark;
+  --accent: #f5c542; --accent-2: #f7ce5f; --accent-ink: #14120c; --tone: #b08a2e;
+
+  /* surfaces: neutral, with a breath of the palette's tone */
+  --bg: color-mix(in oklab, var(--tone) 5%, #090a0d);
+  --bg-elev: color-mix(in oklab, var(--tone) 6%, #121419);
+  --surface: color-mix(in oklab, var(--tone) 6%, #14161b);
+  --surface-2: color-mix(in oklab, var(--tone) 7%, #1b1d23);
+  --surface-hover: color-mix(in oklab, var(--tone) 9%, #22252c);
+  --glass: color-mix(in oklab, var(--tone) 7%, rgb(24 26 32 / 0.66));
+  --glass-strong: color-mix(in oklab, var(--tone) 6%, rgb(16 18 22 / 0.8));
+  --well: rgb(0 0 0 / 0.26);
+  --tint: #ffffff; --shine: #ffffff; --shade: #000000;
+  --border: rgb(255 255 255 / 0.075); --border-strong: rgb(255 255 255 / 0.14);
+  --border-gold: color-mix(in srgb, var(--accent) 28%, transparent);
+  --text: #f3f3f1; --text-2: #b3b6be; --text-3: #959aa4;
+  --on-solid: #ffffff;
+
+  /* state colours: never used for decoration */
+  --ok: #3ddc97; --warn: #f7b03c; --crit: #ff6b67; --off: #969ca8; --info: #a9b3c4;
+  --ok-solid: #15803d; --warn-solid: #b45309; --crit-solid: #d42a2a; --off-solid: #4b5261;
+
+  /* 3D and drawing surfaces */
+  --scene-1: color-mix(in oklab, var(--tone) 12%, #17191f); --scene-2: color-mix(in oklab, var(--tone) 4%, #08090b);
+  --plan-bg: color-mix(in oklab, var(--tone) 5%, #0d0f13); --plan-floor: color-mix(in oklab, var(--tone) 5%, #15181d); --plan-wall: #92959d;
+  --plan-obj: rgb(214 208 196 / 0.17); --plan-obj-line: #aaa59a; --plan-glass: #7dd3fc; --plan-select: #5eead4; --plan-pillar: #6b6e76;
+  --thumb-1: #f6f4ef; --thumb-2: #d9d5cc; --thumb-ink: #16181d;
+
+  /* wires in the setup assistant: ground, power, signals */
+  --wire-gnd: #7f8794; --wire-power: #ff5d5d;
+  --wire-1: #4fb3ff; --wire-2: #5ddb8a; --wire-3: #ffc34d; --wire-4: #c08bff; --wire-5: #ff8ac0; --wire-6: #54dfd3;
+
+  --radius-s: 9px; --radius: 12px; --radius-lg: 18px; --radius-xl: 24px;
+  --shadow: 0 24px 60px -18px rgb(0 0 0 / 0.75), 0 4px 14px -6px rgb(0 0 0 / 0.5);
+  --lift: 0 14px 34px -22px rgb(0 0 0 / 0.9);
+  --blur: blur(20px) saturate(1.35);
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: color-mix(in oklab, var(--tone) 6%, #f3f4f6);
+  --bg-elev: #ffffff; --surface: #ffffff;
+  --surface-2: color-mix(in oklab, var(--tone) 6%, #f2f3f5);
+  --surface-hover: color-mix(in oklab, var(--tone) 9%, #ebecef);
+  --glass: rgb(255 255 255 / 0.74); --glass-strong: rgb(255 255 255 / 0.8);
+  --well: color-mix(in oklab, var(--tone) 4%, rgb(255 255 255 / 0.9));
+  --tint: #1c2030; --shine: #ffffff; --shade: #1a1f33;
+  --border: rgb(24 28 44 / 0.1); --border-strong: rgb(24 28 44 / 0.19);
+  --text: #16181d; --text-2: #4a4f5b; --text-3: #5a606d;
+  --ok: #067647; --warn: #844700; --crit: #b51a1a; --off: #636a77; --info: #4c5568;
+  --scene-1: color-mix(in oklab, var(--tone) 8%, #f3f5f8); --scene-2: color-mix(in oklab, var(--tone) 10%, #d9dee6);
+  --plan-bg: color-mix(in oklab, var(--tone) 4%, #f6f6f4); --plan-floor: #ffffff; --plan-wall: #4b4e55;
+  --plan-obj: #e9e5dc; --plan-obj-line: #8f8a7f; --plan-glass: #8bd2f5; --plan-select: #0d9488;
+  --wire-gnd: #3b4049; --wire-power: #d92d2d;
+  --wire-1: #1673c9; --wire-2: #178a4a; --wire-3: #b07400; --wire-4: #7b44cf; --wire-5: #c2337c; --wire-6: #0c8a80;
+  --shadow: 0 24px 60px -20px rgb(26 31 51 / 0.3), 0 3px 10px -4px rgb(26 31 51 / 0.14);
+  --lift: 0 12px 30px -20px rgb(26 31 51 / 0.38);
+}
+/* derived, the same in both modes */
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 13%, transparent);
+  --ok-soft: color-mix(in srgb, var(--ok) 13%, transparent); --warn-soft: color-mix(in srgb, var(--warn) 14%, transparent);
+  --crit-soft: color-mix(in srgb, var(--crit) 14%, transparent); --off-soft: color-mix(in srgb, var(--off) 15%, transparent);
+  --glow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent), 0 12px 32px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+  --font: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --nav-w: 252px; --top-h: 64px;
+}

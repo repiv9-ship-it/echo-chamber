@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "author": "ECHO // CHAMBER team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -110,
+      "left": 170,
+      "attrs": {
+        "temperature": "24",
+        "humidity": "45"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": -120,
+      "left": 290,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "door",
+      "top": 60,
+      "left": -200,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": 130,
+      "left": 190,
+      "attrs": {
+        "i2cAddress": "0x3C"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz",
+      "top": -90,
+      "left": -190,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledG",
+      "top": 150,
+      "left": -330,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledY",
+      "top": 200,
+      "left": -330,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledR",
+      "top": 250,
+      "left": -330,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rG",
+      "top": 160,
+      "left": -270,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rY",
+      "top": 210,
+      "left": -270,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rR",
+      "top": 260,
+      "left": -270,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "mq2",
+      "top": 110,
+      "left": 340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rA",
+      "top": 250,
+      "left": 300,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rB",
+      "top": 290,
+      "left": 300,
+      "attrs": {
+        "value": "20000"
+      }
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid",
+      "top": -120,
+      "left": -580,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:3V3",
+      "dht:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:D15",
+      "dht:SDA",
+      "green",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "dht:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:VIN",
+      "pir:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:D27",
+      "pir:OUT",
+      "orange",
+      []
+    ],
+    [
+      "esp:GND.2",
+      "pir:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:D14",
+      "door:2",
+      "blue",
+      []
+    ],
+    [
+      "esp:GND.2",
+      "door:1",
+      "black",
+      []
+    ],
+    [
+      "esp:D21",
+      "oled:SDA",
+      "purple",
+      []
+    ],
+    [
+      "esp:D22",
+      "oled:SCL",
+      "gold",
+      []
+    ],
+    [
+      "esp:3V3",
+      "oled:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "oled:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:D32",
+      "bz:2",
+      "magenta",
+      []
+    ],
+    [
+      "esp:GND.2",
+      "bz:1",
+      "black",
+      []
+    ],
+    [
+      "esp:D25",
+      "rG:1",
+      "green",
+      []
+    ],
+    [
+      "rG:2",
+      "ledG:A",
+      "green",
+      []
+    ],
+    [
+      "ledG:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D26",
+      "rY:1",
+      "gold",
+      []
+    ],
+    [
+      "rY:2",
+      "ledY:A",
+      "gold",
+      []
+    ],
+    [
+      "ledY:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D33",
+      "rR:1",
+      "red",
+      []
+    ],
+    [
+      "rR:2",
+      "ledR:A",
+      "red",
+      []
+    ],
+    [
+      "ledR:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:VIN",
+      "mq2:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "mq2:GND",
+      "black",
+      []
+    ],
+    [
+      "mq2:AOUT",
+      "rA:1",
+      "green",
+      []
+    ],
+    [
+      "rA:2",
+      "esp:D34",
+      "green",
+      []
+    ],
+    [
+      "rA:2",
+      "rB:1",
+      "green",
+      []
+    ],
+    [
+      "rB:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rfid:SDA",
+      "esp:D5",
+      "orange",
+      []
+    ],
+    [
+      "rfid:SCK",
+      "esp:D18",
+      "blue",
+      []
+    ],
+    [
+      "rfid:MOSI",
+      "esp:D23",
+      "violet",
+      []
+    ],
+    [
+      "rfid:MISO",
+      "esp:D19",
+      "green",
+      []
+    ],
+    [
+      "rfid:RST",
+      "esp:D4",
+      "gray",
+      []
+    ],
+    [
+      "rfid:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rfid:3.3V",
+      "esp:3V3",
+      "red",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

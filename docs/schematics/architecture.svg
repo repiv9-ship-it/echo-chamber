@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1010" width="1600" height="1010" font-family="'Segoe UI',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="1600" height="1010" fill="#fff"/>
+<text x="40" y="54" font-size="30" fill="#14213d" font-weight="700" text-anchor="start">Architecture du système</text>
+<text x="40" y="84" font-size="17" fill="#5b6784" font-weight="400" text-anchor="start">Du capteur à l’écran : les mesures suivent les flèches pleines, les commandes et la configuration les flèches en pointillés.</text>
+<text x="1560" y="986" font-size="15" fill="#5b6784" font-weight="400" text-anchor="end">ECHO CHAMBER · Ahmed Zouaghi, Mira Brahmi</text>
+<rect x="40" y="130" width="330" height="250" rx="14" fill="#e8f7ee" stroke="#15803d" stroke-width="2.5"/>
+<text x="60" y="166" font-size="21" fill="#14213d" font-weight="700" text-anchor="start">1. Objet connecté : ESP32</text>
+<text x="60" y="196" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">Réel ou simulé (Wokwi)</text>
+<text x="60" y="222" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• DHT22, PIR, porte, MQ-2</text>
+<text x="60" y="248" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Lecteur de badges MFRC522</text>
+<text x="60" y="274" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Écran OLED, LED, buzzer</text>
+<text x="60" y="300" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Alarme locale sans réseau</text>
+<text x="60" y="326" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• File d’attente si coupure</text>
+<rect x="620" y="130" width="330" height="250" rx="14" fill="#fff4e0" stroke="#c2410c" stroke-width="2.5"/>
+<text x="640" y="166" font-size="21" fill="#14213d" font-weight="700" text-anchor="start">2. Broker MQTT</text>
+<text x="640" y="196" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">HiveMQ (broker.hivemq.com)</text>
+<text x="640" y="222" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• echo/&lt;espace&gt;/&lt;salle&gt;/</text>
+<text x="653" y="248" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">&lt;appareil&gt;/&lt;mesure&gt;</text>
+<text x="640" y="274" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• status, events : état, badges</text>
+<text x="640" y="300" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• cmd, config : vers l’objet</text>
+<text x="640" y="326" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Messages signés (HMAC)</text>
+<rect x="1200" y="130" width="360" height="360" rx="14" fill="#e8efff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="1220" y="166" font-size="21" fill="#14213d" font-weight="700" text-anchor="start">3. Serveur (Node.js, Fastify)</text>
+<text x="1220" y="196" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">Vercel en ligne, ou votre ordinateur</text>
+<text x="1220" y="222" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Vérifie signature et format</text>
+<text x="1220" y="248" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Moteur d’alertes : seuils,</text>
+<text x="1233" y="274" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">hors ligne, variation rapide</text>
+<text x="1220" y="300" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Accès : badges, horaires</text>
+<text x="1220" y="326" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• API REST avec contrôle d’accès</text>
+<text x="1220" y="352" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Assistant IA, rapports</text>
+<text x="1220" y="378" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Compilation du micrologiciel</text>
+<text x="1233" y="404" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">(sur ordinateur seulement)</text>
+<rect x="620" y="620" width="330" height="270" rx="14" fill="#e7f9f3" stroke="#0f766e" stroke-width="2.5"/>
+<text x="640" y="656" font-size="21" fill="#14213d" font-weight="700" text-anchor="start">4. Supabase</text>
+<text x="640" y="686" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">PostgreSQL</text>
+<text x="640" y="712" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Mesures, alertes, badges</text>
+<text x="640" y="738" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Salles, appareils, plans 3D</text>
+<text x="640" y="764" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Comptes et connexion</text>
+<text x="640" y="790" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Sécurité par ligne (RLS) :</text>
+<text x="653" y="816" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">chacun ne voit que son espace</text>
+<text x="640" y="842" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Temps réel vers le navigateur</text>
+<rect x="40" y="620" width="330" height="270" rx="14" fill="#f3ecff" stroke="#7e22ce" stroke-width="2.5"/>
+<text x="60" y="656" font-size="21" fill="#14213d" font-weight="700" text-anchor="start">5. Application web (React)</text>
+<text x="60" y="686" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">Ordinateur et téléphone</text>
+<text x="60" y="712" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Salle en 3D, mesures en direct</text>
+<text x="60" y="738" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Alertes et incidents</text>
+<text x="60" y="764" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Accès et badges</text>
+<text x="60" y="790" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Assistant, rapports</text>
+<text x="60" y="816" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Ajout d’un appareil par USB</text>
+<rect x="1200" y="620" width="360" height="120" rx="14" fill="#fafafa" stroke="#64748b" stroke-width="2.5"/>
+<text x="1220" y="656" font-size="21" fill="#14213d" font-weight="700" text-anchor="start">6. IA : Groq</text>
+<text x="1220" y="686" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">Analyse et questions</text>
+<text x="1220" y="712" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">Clé gardée sur le serveur</text>
+<rect x="1200" y="770" width="360" height="120" rx="14" fill="#fafafa" stroke="#64748b" stroke-width="2.5"/>
+<text x="1220" y="806" font-size="21" fill="#14213d" font-weight="700" text-anchor="start">7. Notification push</text>
+<text x="1220" y="836" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">Alerte critique sur le téléphone</text>
+<text x="1220" y="862" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">Web Push (VAPID)</text>
+<path d="M370 210L616 210" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="493" y="172" font-size="16" fill="#14213d" font-weight="700" text-anchor="middle">Mesures, badges</text>
+<text x="493" y="194" font-size="14" fill="#5b6784" font-weight="400" text-anchor="middle">MQTT, Wi-Fi</text>
+<path d="M620 300L374 300" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 6"/>
+<text x="493" y="328" font-size="16" fill="#14213d" font-weight="700" text-anchor="middle">Commandes, config</text>
+<path d="M950 210L1196 210" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1073" y="172" font-size="16" fill="#14213d" font-weight="700" text-anchor="middle">Abonnement</text>
+<text x="1073" y="194" font-size="14" fill="#5b6784" font-weight="400" text-anchor="middle">MQTT sur TLS (8883)</text>
+<path d="M1200 300L954 300" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 6"/>
+<text x="1073" y="328" font-size="16" fill="#14213d" font-weight="700" text-anchor="middle">Messages signés</text>
+<path d="M1250 490L1250 555L870 555L870 616" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1060" y="540" font-size="16" fill="#14213d" font-weight="700" text-anchor="middle">Écrit mesures et alertes</text>
+<path d="M620 720L374 720" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="495" y="682" font-size="16" fill="#14213d" font-weight="700" text-anchor="middle">Temps réel</text>
+<text x="495" y="704" font-size="14" fill="#5b6784" font-weight="400" text-anchor="middle">WebSocket + RLS</text>
+<path d="M370 810L616 810" fill="none" stroke="#7e22ce" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 6"/>
+<text x="495" y="838" font-size="16" fill="#14213d" font-weight="700" text-anchor="middle">Connexion, lecture</text>
+<path d="M200 616L200 440L1196 440" fill="none" stroke="#7e22ce" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="560" y="428" font-size="16" fill="#14213d" font-weight="700" text-anchor="middle">API HTTPS : ajouter un appareil, commander, demander à l’IA, rapports</text>
+<path d="M1470 490L1470 616" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="1484" y="560" font-size="16" fill="#14213d" font-weight="700" text-anchor="start">HTTPS</text>
+<path d="M1560 420L1582 420L1582 830L1564 830" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

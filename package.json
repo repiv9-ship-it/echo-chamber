@@ -1,0 +1,35 @@
+{
+  "name": "echo-chamber",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Echo Chamber: multi-tenant IoT infrastructure monitoring platform",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "dev:server": "npm run dev --workspace apps/server",
+    "dev:web": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspace apps/web",
+    "start": "npm run start --workspace apps/server",
+    "build:vercel": "node tools/build-vercel.mjs",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p tools",
+    "sim": "node --import tsx tools/device-sim.ts",
+    "gen:config-example": "node --import tsx tools/gen-config-example.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

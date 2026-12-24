@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1130" width="1600" height="1130" font-family="'Segoe UI',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="1600" height="1130" fill="#fff"/>
+<text x="40" y="54" font-size="30" fill="#14213d" font-weight="700" text-anchor="start">Schéma de câblage : nœud ESP32</text>
+<text x="40" y="84" font-size="17" fill="#5b6784" font-weight="400" text-anchor="start">Capteurs à gauche, affichage, badge et alarmes à droite. Les symboles portant le même nom (3V3, 5V, masse) sont reliés entre eux.</text>
+<text x="1560" y="1106" font-size="15" fill="#5b6784" font-weight="400" text-anchor="end">ECHO CHAMBER · Ahmed Zouaghi, Mira Brahmi</text>
+<rect x="640" y="130" width="320" height="930" rx="10" fill="#eef3ff" stroke="#14213d" stroke-width="3"/>
+<text x="800" y="560" font-size="34" fill="#14213d" font-weight="700" text-anchor="middle">ESP32</text>
+<text x="800" y="590" font-size="20" fill="#5b6784" font-weight="400" text-anchor="middle">DevKit V1</text>
+<text x="800" y="640" font-size="16" fill="#5b6784" font-weight="400" text-anchor="middle">Wi-Fi 2,4 GHz</text>
+<text x="800" y="662" font-size="16" fill="#5b6784" font-weight="400" text-anchor="middle">MQTT</text>
+<path d="M740 130L740 118" fill="none" stroke="#d9480f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M729 118L751 118" fill="none" stroke="#d9480f" stroke-width="3" stroke-linejoin="round"/>
+<text x="740" y="112" font-size="14" fill="#d9480f" font-weight="700" text-anchor="middle">3V3</text>
+<path d="M860 130L860 118" fill="none" stroke="#c1121f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M849 118L871 118" fill="none" stroke="#c1121f" stroke-width="3" stroke-linejoin="round"/>
+<text x="860" y="112" font-size="14" fill="#c1121f" font-weight="700" text-anchor="middle">5V</text>
+<text x="882" y="122" font-size="13" fill="#5b6784" font-weight="400" text-anchor="start">(VIN)</text>
+<path d="M800 1060L800 1070" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M788 1070L812 1070" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M792 1076L808 1076" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M796 1082L804 1082" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="60" y="160" width="270" height="130" rx="10" fill="#e8f7ee" stroke="#14213d" stroke-width="2"/>
+<text x="76" y="190" font-size="20" fill="#14213d" font-weight="700" text-anchor="start">DHT22</text>
+<text x="76" y="213" font-size="15" fill="#5b6784" font-weight="400" text-anchor="start">Température et humidité</text>
+<path d="M100 160L100 148" fill="none" stroke="#d9480f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M89 148L111 148" fill="none" stroke="#d9480f" stroke-width="3" stroke-linejoin="round"/>
+<text x="100" y="142" font-size="14" fill="#d9480f" font-weight="700" text-anchor="middle">3V3</text>
+<path d="M100 290L100 300" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M88 300L112 300" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M92 306L108 306" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M96 312L104 312" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="318" y="252" font-size="15" fill="#14213d" font-weight="600" text-anchor="end">DATA</text>
+<circle cx="330" cy="247" r="4.5" fill="#14213d"/>
+<path d="M330 247L640 247" fill="none" stroke="#2b9348" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="640" cy="247" r="4.5" fill="#14213d"/>
+<text x="652" y="253" font-size="16" fill="#14213d" font-weight="700" text-anchor="start">GPIO15</text>
+<rect x="60" y="380" width="270" height="130" rx="10" fill="#e8f7ee" stroke="#14213d" stroke-width="2"/>
+<text x="76" y="410" font-size="20" fill="#14213d" font-weight="700" text-anchor="start">PIR HC-SR501</text>
+<text x="76" y="433" font-size="15" fill="#5b6784" font-weight="400" text-anchor="start">Détection de mouvement</text>
+<path d="M100 380L100 368" fill="none" stroke="#c1121f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M89 368L111 368" fill="none" stroke="#c1121f" stroke-width="3" stroke-linejoin="round"/>
+<text x="100" y="362" font-size="14" fill="#c1121f" font-weight="700" text-anchor="middle">5V</text>
+<path d="M100 510L100 520" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M88 520L112 520" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M92 526L108 526" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M96 532L104 532" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="318" y="472" font-size="15" fill="#14213d" font-weight="600" text-anchor="end">OUT</text>
+<circle cx="330" cy="467" r="4.5" fill="#14213d"/>
+<path d="M330 467L640 467" fill="none" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="640" cy="467" r="4.5" fill="#14213d"/>
+<text x="652" y="473" font-size="16" fill="#14213d" font-weight="700" text-anchor="start">GPIO27</text>
+<rect x="60" y="600" width="270" height="130" rx="10" fill="#e8f7ee" stroke="#14213d" stroke-width="2"/>
+<text x="76" y="630" font-size="20" fill="#14213d" font-weight="700" text-anchor="start">Contact de porte</text>
+<text x="76" y="653" font-size="15" fill="#5b6784" font-weight="400" text-anchor="start">Ouvert = porte ouverte</text>
+<path d="M100 730L100 740" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M88 740L112 740" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M92 746L108 746" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M96 752L104 752" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="318" y="692" font-size="15" fill="#14213d" font-weight="600" text-anchor="end"></text>
+<circle cx="330" cy="687" r="4.5" fill="#14213d"/>
+<path d="M330 687L640 687" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="640" cy="687" r="4.5" fill="#14213d"/>
+<text x="652" y="693" font-size="16" fill="#14213d" font-weight="700" text-anchor="start">GPIO14 · pull-up</text>
+<rect x="60" y="830" width="270" height="130" rx="10" fill="#e8f7ee" stroke="#14213d" stroke-width="2"/>
+<text x="76" y="860" font-size="20" fill="#14213d" font-weight="700" text-anchor="start">MQ-2</text>
+<text x="76" y="883" font-size="15" fill="#5b6784" font-weight="400" text-anchor="start">Gaz et fumée</text>
+<path d="M100 830L100 818" fill="none" stroke="#c1121f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M89 818L111 818" fill="none" stroke="#c1121f" stroke-width="3" stroke-linejoin="round"/>
+<text x="100" y="812" font-size="14" fill="#c1121f" font-weight="700" text-anchor="middle">5V</text>
+<path d="M100 960L100 970" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M88 970L112 970" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M92 976L108 976" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M96 982L104 982" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="318" y="922" font-size="15" fill="#14213d" font-weight="600" text-anchor="end">AOUT</text>
+<circle cx="330" cy="917" r="4.5" fill="#14213d"/>
+<path d="M330 917L640 917" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="388.0" y="909.0" width="44" height="16" rx="2" fill="#fff" stroke="#14213d" stroke-width="2"/>
+<text x="410" y="904" font-size="14" fill="#14213d" font-weight="600" text-anchor="middle">10 kΩ</text>
+<circle cx="500" cy="917" r="4.5" fill="#0f766e"/>
+<path d="M500 917L500 1010" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="492.0" y="943.0" width="16" height="44" rx="2" fill="#fff" stroke="#14213d" stroke-width="2"/>
+<text x="516" y="970" font-size="14" fill="#14213d" font-weight="600" text-anchor="start">20 kΩ</text>
+<path d="M500 1010L500 1020" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M488 1020L512 1020" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M492 1026L508 1026" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M496 1032L504 1032" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="520" y="1014" font-size="14" fill="#5b6784" font-weight="400" text-anchor="start">pont diviseur</text>
+<circle cx="640" cy="917" r="4.5" fill="#14213d"/>
+<text x="652" y="923" font-size="16" fill="#14213d" font-weight="700" text-anchor="start">GPIO34 · ADC</text>
+<rect x="1270" y="160" width="270" height="130" rx="10" fill="#fff4e0" stroke="#14213d" stroke-width="2"/>
+<text x="1286" y="190" font-size="20" fill="#14213d" font-weight="700" text-anchor="start">OLED SSD1306</text>
+<text x="1286" y="213" font-size="15" fill="#5b6784" font-weight="400" text-anchor="start">Écran 128×64, I²C 0x3C</text>
+<path d="M1500 160L1500 148" fill="none" stroke="#d9480f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1489 148L1511 148" fill="none" stroke="#d9480f" stroke-width="3" stroke-linejoin="round"/>
+<text x="1500" y="142" font-size="14" fill="#d9480f" font-weight="700" text-anchor="middle">3V3</text>
+<path d="M1500 290L1500 300" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1488 300L1512 300" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1492 306L1508 306" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1496 312L1504 312" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1284" y="247" font-size="15" fill="#14213d" font-weight="600" text-anchor="start">SDA</text>
+<circle cx="1270" cy="242" r="4.5" fill="#14213d"/>
+<path d="M960 242L1270 242" fill="none" stroke="#7e22ce" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="242" r="4.5" fill="#14213d"/>
+<text x="948" y="248" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO21</text>
+<text x="1284" y="277" font-size="15" fill="#14213d" font-weight="600" text-anchor="start">SCL</text>
+<circle cx="1270" cy="272" r="4.5" fill="#14213d"/>
+<path d="M960 272L1270 272" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="272" r="4.5" fill="#14213d"/>
+<text x="948" y="278" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO22</text>
+<rect x="1270" y="375" width="270" height="220" rx="10" fill="#f3ecff" stroke="#14213d" stroke-width="2"/>
+<text x="1286" y="405" font-size="20" fill="#14213d" font-weight="700" text-anchor="start">MFRC522</text>
+<text x="1286" y="428" font-size="15" fill="#5b6784" font-weight="400" text-anchor="start">Lecteur de badges RFID, SPI</text>
+<path d="M1500 375L1500 363" fill="none" stroke="#d9480f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1489 363L1511 363" fill="none" stroke="#d9480f" stroke-width="3" stroke-linejoin="round"/>
+<text x="1500" y="357" font-size="14" fill="#d9480f" font-weight="700" text-anchor="middle">3V3</text>
+<path d="M1500 595L1500 605" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1488 605L1512 605" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1492 611L1508 611" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1496 617L1504 617" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1284" y="462" font-size="15" fill="#14213d" font-weight="600" text-anchor="start">SDA / SS</text>
+<circle cx="1270" cy="457" r="4.5" fill="#14213d"/>
+<path d="M960 457L1270 457" fill="none" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="457" r="4.5" fill="#14213d"/>
+<text x="948" y="463" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO5</text>
+<text x="1284" y="492" font-size="15" fill="#14213d" font-weight="600" text-anchor="start">SCK</text>
+<circle cx="1270" cy="487" r="4.5" fill="#14213d"/>
+<path d="M960 487L1270 487" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="487" r="4.5" fill="#14213d"/>
+<text x="948" y="493" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO18</text>
+<text x="1284" y="522" font-size="15" fill="#14213d" font-weight="600" text-anchor="start">MOSI</text>
+<circle cx="1270" cy="517" r="4.5" fill="#14213d"/>
+<path d="M960 517L1270 517" fill="none" stroke="#7e22ce" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="517" r="4.5" fill="#14213d"/>
+<text x="948" y="523" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO23</text>
+<text x="1284" y="552" font-size="15" fill="#14213d" font-weight="600" text-anchor="start">MISO</text>
+<circle cx="1270" cy="547" r="4.5" fill="#14213d"/>
+<path d="M960 547L1270 547" fill="none" stroke="#2b9348" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="547" r="4.5" fill="#14213d"/>
+<text x="948" y="553" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO19</text>
+<text x="1284" y="582" font-size="15" fill="#14213d" font-weight="600" text-anchor="start">RST</text>
+<circle cx="1270" cy="577" r="4.5" fill="#14213d"/>
+<path d="M960 577L1270 577" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="577" r="4.5" fill="#14213d"/>
+<text x="948" y="583" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO4</text>
+<path d="M960 690L1330 690" fill="none" stroke="#2b9348" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="690" r="4.5" fill="#14213d"/>
+<text x="948" y="696" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO25</text>
+<rect x="1098.0" y="682.0" width="44" height="16" rx="2" fill="#fff" stroke="#14213d" stroke-width="2"/>
+<text x="1120" y="677" font-size="14" fill="#14213d" font-weight="600" text-anchor="middle">220 Ω</text>
+<path d="M1240 677L1264 690L1240 703z" fill="#2b9348" stroke="#14213d" stroke-width="2"/>
+<path d="M1265 676L1265 704" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1265 690L1330 690" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1330 690L1330 700" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1318 700L1342 700" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1322 706L1338 706" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1326 712L1334 712" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1364" y="696" font-size="17" fill="#14213d" font-weight="600" text-anchor="start">LED verte : normal</text>
+<path d="M960 780L1330 780" fill="none" stroke="#d69e00" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="780" r="4.5" fill="#14213d"/>
+<text x="948" y="786" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO26</text>
+<rect x="1098.0" y="772.0" width="44" height="16" rx="2" fill="#fff" stroke="#14213d" stroke-width="2"/>
+<text x="1120" y="767" font-size="14" fill="#14213d" font-weight="600" text-anchor="middle">220 Ω</text>
+<path d="M1240 767L1264 780L1240 793z" fill="#d69e00" stroke="#14213d" stroke-width="2"/>
+<path d="M1265 766L1265 794" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1265 780L1330 780" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1330 780L1330 790" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1318 790L1342 790" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1322 796L1338 796" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1326 802L1334 802" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1364" y="786" font-size="17" fill="#14213d" font-weight="600" text-anchor="start">LED jaune : attention</text>
+<path d="M960 870L1330 870" fill="none" stroke="#c1121f" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="870" r="4.5" fill="#14213d"/>
+<text x="948" y="876" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO33</text>
+<rect x="1098.0" y="862.0" width="44" height="16" rx="2" fill="#fff" stroke="#14213d" stroke-width="2"/>
+<text x="1120" y="857" font-size="14" fill="#14213d" font-weight="600" text-anchor="middle">220 Ω</text>
+<path d="M1240 857L1264 870L1240 883z" fill="#c1121f" stroke="#14213d" stroke-width="2"/>
+<path d="M1265 856L1265 884" fill="none" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1265 870L1330 870" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1330 870L1330 880" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1318 880L1342 880" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1322 886L1338 886" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1326 892L1334 892" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1364" y="876" font-size="17" fill="#14213d" font-weight="600" text-anchor="start">LED rouge : critique</text>
+<path d="M960 985L1240 985" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="960" cy="985" r="4.5" fill="#14213d"/>
+<text x="948" y="991" font-size="16" fill="#14213d" font-weight="700" text-anchor="end">GPIO32</text>
+<circle cx="1266" cy="985" r="26" fill="#fff4e0" stroke="#14213d" stroke-width="2.5"/>
+<text x="1266" y="991" font-size="20" fill="#14213d" font-weight="700" text-anchor="middle">♪</text>
+<path d="M1292 985L1330 985" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1330 985L1330 995" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1318 995L1342 995" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1322 1001L1338 1001" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1326 1007L1334 1007" fill="none" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1364" y="991" font-size="17" fill="#14213d" font-weight="600" text-anchor="start">Buzzer : alarme sonore</text>
+</svg>
