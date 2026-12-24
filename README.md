@@ -8,7 +8,7 @@ phone, and answers questions with an AI assistant.
 |---|---|
 | **Made by** | **Ahmed Zouaghi** and **Mira Brahmi** |
 | **Project** | ESP32 IoT course project |
-| **Online app** | <!--APP-->_coming soon_<!--/APP--> |
+| **Online app** | <https://echo-chamber-iot.netlify.app> |
 | **Simulation (Wokwi)** | [Open the simulation](https://wokwi.com/projects/484307935386131457) and press ▶ |
 | **Schematics** | [PDF](docs/schematics/schematics.pdf) · [wiring](docs/schematics/wiring.svg) · [architecture](docs/schematics/architecture.svg) |
 
@@ -26,7 +26,7 @@ phone, and answers questions with an AI assistant.
 
 ## Start the app on your computer
 
-You need [Node.js](https://nodejs.org) 22 and a free [Supabase](https://supabase.com) project (the database and accounts).
+You need [Node.js](https://nodejs.org) 22 or newer and a free [Supabase](https://supabase.com) project (the database and accounts).
 
 **1. Install**
 
@@ -62,6 +62,8 @@ Open <http://localhost:5173>, create an account, a workspace, a building and a r
 
 ## Try it without a board
 
+- **Test page**: in the demo workspace, press **Test** at the top of the menu. Choose a device, press the green ▶ in its
+  Wokwi simulation, and its readings appear next to it after about a minute. The page lists things to try.
 - **Wokwi**: open the simulation linked above and press ▶. Click the DHT22 and raise the temperature, move the door
   switch, or present a card to the reader. To connect it to your own device in the app, see [docs/WOKWI.md](docs/WOKWI.md).
 - **Command-line simulator**: `npm run sim -- --config path/to/echo_config.h --scenario overheat`
@@ -102,15 +104,23 @@ More: [architecture and security](docs/ARCHITECTURE.md) · [connecting devices](
 | `npm test` | All tests |
 | `npm run typecheck` | Checks the types |
 | `node --env-file=.env --import tsx tools/e2e-live.ts` | Tests the running app with your real database (makes two test users and removes them) |
+| `node --env-file=.env --import tsx tools/demo/setup.mts` | Makes the demo workspace: 3 rooms, 5 devices and their simulations. The sign-in details go to `teacher-account.txt`, which Git ignores |
 | `python tools/gen-schematics.py` | Draws the schematics again |
 
-## Put it online (Vercel)
+## Put it online (Netlify)
 
-1. In Vercel: *Add New → Project*, and import this repository. [`vercel.json`](vercel.json) holds the build settings.
-2. *Environment Variables*: add the same settings as in `.env` (not `API_HOST`, `API_PORT`, `WEB_ORIGIN`, `ARDUINO_CLI`).
-3. Deploy, then add the new address to Supabase → *Authentication* → *URL Configuration* → *Redirect URLs*.
+You need Node.js 24 and a free [Netlify](https://www.netlify.com) account. [`netlify.toml`](netlify.toml) holds the build settings.
 
-**What is different online.** Vercel has no server that runs all the time, so the online version listens to the devices only
+1. Install the tool and sign in: `npm i -g netlify-cli`, then `netlify login`.
+2. Create the site: `netlify sites:create --filter @echo/server`.
+3. Put the settings of your `.env` in a second file, `.env.netlify`, without `API_HOST`, `API_PORT`, `WEB_ORIGIN` and
+   `ARDUINO_CLI`. Git ignores it. Load it with `netlify env:import .env.netlify --filter @echo/server`.
+4. Publish: `netlify deploy --prod --filter @echo/server`.
+5. Add the new address to Supabase → *Authentication* → *URL Configuration* → *Redirect URLs*.
+
+New sites can start private. To let others in, change the site's visibility in Netlify.
+
+**What is different online.** The free server sleeps when nobody uses it, so the online version listens to the devices only
 **while someone has the app open**. Readings and phone alerts stop when nobody does. If the app also runs on a computer with
 the same database, only one of the two records at a time. Compiling programs for USB upload needs the Arduino tools, so
 it works on a computer only; online you get a ready Arduino project to download instead.

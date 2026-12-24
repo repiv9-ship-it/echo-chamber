@@ -15,7 +15,7 @@
     "dev:web": "npm run dev --workspace apps/web",
     "build": "npm run build --workspace apps/web",
     "start": "npm run start --workspace apps/server",
-    "build:vercel": "node tools/build-vercel.mjs",
+    "build:online": "node tools/build-online.mjs",
     "test": "vitest run",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p tools",
     "sim": "node --import tsx tools/device-sim.ts",

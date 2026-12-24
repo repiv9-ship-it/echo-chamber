@@ -9,11 +9,11 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { firmwareFile } from './root.ts';
 import { boardById, buildHeader, type DeviceBuild } from '@echo/shared';
 import { config } from './config.ts';
 
-const SKETCH = fileURLToPath(new URL('../../../firmware/echo-universal/echo-universal.ino', import.meta.url));
+const SKETCH = firmwareFile('echo-universal/echo-universal.ino');
 const TIMEOUT_MS = 40 * 60_000, MAX_WAITING = 6;
 export const LIBRARIES = ['PubSubClient', 'DHT sensor library', 'Adafruit Unified Sensor', 'MFRC522', 'OneWire', 'DallasTemperature'];
 

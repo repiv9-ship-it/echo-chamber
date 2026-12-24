@@ -1,6 +1,6 @@
 -- One server at a time records the device messages.
 --
--- The app can run in two places that share this database: online (Vercel) and on a computer (`npm run dev`). Both see the
+-- The app can run in two places that share this database: online (Netlify) and on a computer (`npm run dev`). Both see the
 -- same device messages, so without a lease every reading and alert would be stored twice. The holder renews it every few
 -- seconds; when it stops, another server takes over. Only the server's own key can read or write this table.
 create table if not exists public.server_lease (

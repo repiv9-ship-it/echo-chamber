@@ -215,3 +215,11 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); }
   .topbar .crumbs { min-width: 0; overflow: hidden; }
 }
 :root[data-theme='light'] .link-more { background: var(--surface); }
+
+/* ---- test page: a simulated device next to what the platform receives */
+.test-btn { width: 100%; justify-content: center; margin: 0 0 12px; }
+.sim-start { margin-bottom: 16px; } .sim-start > svg { color: var(--ok); margin-top: 0; }
+.sim-layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+.sim-frame { display: block; width: 100%; height: clamp(420px, calc(100vh - 330px), 820px); border: 0; background: #333; border-radius: 0 0 var(--radius) var(--radius); }
+.sim-metrics { grid-template-columns: 1fr 1fr; } .sim-foot { padding: 12px 14px; border-top: 1px solid var(--border); }
+@media (max-width: 1080px) { .sim-layout { grid-template-columns: minmax(0, 1fr); } .sim-frame { height: 460px; } }

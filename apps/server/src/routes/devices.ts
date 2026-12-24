@@ -8,6 +8,7 @@ import {
 } from '@echo/shared';
 import { audit, HttpError, requireMember, requireOwned, requireUser } from '../auth.ts';
 import { config, mqttTls } from '../config.ts';
+import { firmwareFile } from '../root.ts';
 import { db, must } from '../db.ts';
 import { hashSecret, newDeviceSecret } from '../secrets.ts';
 import { deriveDeviceKey } from '../signing.ts';
@@ -207,13 +208,13 @@ export function deviceRoutes(app: FastifyInstance, broker: DeviceBroker) {
   app.get('/api/devices/:id/sketch', async req => {
     const user = await requireUser(req);
     const device = await requireOwned<DeviceRow>(user.id, 'devices', (req.params as { id: string }).id, 'id, org_id, name, slug, topic_base');
-    const source = await readFile(new URL('../../../../firmware/original/sketch.ino', import.meta.url), 'utf8')
+    const source = await readFile(firmwareFile('original/sketch.ino'), 'utf8')
       .catch(() => { throw new HttpError(500, 'Reference sketch firmware/original/sketch.ino is missing on the server.'); });
     const gas = Boolean(must(await db().from('sensors').select('id').eq('device_id', device.id).eq('metric', 'gas').eq('enabled', true).maybeSingle(), 'sensors'));
     const r = customizeOriginalSketch({ source, topicBase: device.topic_base, deviceSlug: device.slug, deviceName: device.name, gas });
     if (!r.ok) throw new HttpError(500, r.error);
     // Companion files for Wokwi / Arduino IDE (no secrets): libraries and the wiring diagram.
-    const extra = async (rel: string) => readFile(new URL(`../../../../firmware/${rel}`, import.meta.url), 'utf8').catch(() => null);
+    const extra = async (rel: string) => readFile(firmwareFile(rel), 'utf8').catch(() => null);
     const files = [{ name: `${device.slug}.ino`, content: r.content },
       { name: 'libraries.txt', content: await extra('original/libraries.txt') }, { name: 'diagram.json', content: await extra('echo-node/diagram.json') }]
       .filter((f): f is { name: string; content: string } => f.content !== null);

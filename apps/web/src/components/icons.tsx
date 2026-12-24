@@ -1,4 +1,5 @@
 const P: Record<string, string> = {
+  play: 'M7 4.5v15l12-7.5z',
   logo: 'M3 12h4l3-8 4 16 3-8h4',
   overview: 'M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-4H3z',
   building: 'M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01',

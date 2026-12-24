@@ -27,14 +27,14 @@ import { securityRoutes } from './routes/security.ts';
 import { setupRoutes } from './routes/setup.ts';
 import { photoRoutes } from './routes/photo.ts';
 
-/** Builds the API with everything behind it. Nothing listens or connects yet: index.ts and vercel.ts decide that. */
+/** Builds the API with everything behind it. Nothing listens or connects yet: index.ts and online.ts decide that. */
 export async function createServer() {
   assertConfig();
 
   const app = Fastify({
     logger: { level: process.env.LOG_LEVEL ?? 'info', redact: ['req.headers.authorization', 'req.headers.cookie'] },
     bodyLimit: 256 * 1024,
-    trustProxy: config.onDemand || process.env.TRUST_PROXY === 'true'
+    trustProxy: process.env.TRUST_PROXY === 'true'
   });
   const log = app.log;
 

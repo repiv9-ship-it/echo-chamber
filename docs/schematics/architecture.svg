@@ -22,7 +22,7 @@
 <text x="640" y="326" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Messages signés (HMAC)</text>
 <rect x="1200" y="130" width="360" height="360" rx="14" fill="#e8efff" stroke="#1d4ed8" stroke-width="2.5"/>
 <text x="1220" y="166" font-size="21" fill="#14213d" font-weight="700" text-anchor="start">3. Serveur (Node.js, Fastify)</text>
-<text x="1220" y="196" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">Vercel en ligne, ou votre ordinateur</text>
+<text x="1220" y="196" font-size="16" fill="#5b6784" font-weight="400" text-anchor="start">Netlify en ligne, ou votre ordinateur</text>
 <text x="1220" y="222" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Vérifie signature et format</text>
 <text x="1220" y="248" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">• Moteur d’alertes : seuils,</text>
 <text x="1233" y="274" font-size="16" fill="#14213d" font-weight="400" text-anchor="start">hors ligne, variation rapide</text>

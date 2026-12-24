@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { boardById, buildActuators, buildHeader, buildMetrics, checkBuild, parseBuild, sensorType, type BuildPart } from '@echo/shared';
 import { audit, HttpError, requireOwned, requireUser } from '../auth.ts';
 import { Compiler } from '../compiler.ts';
+import { firmwareFile } from '../root.ts';
 import { db, must, tableMissing } from '../db.ts';
 import type { DeviceLink } from '../device-cache.ts';
 
@@ -68,7 +69,7 @@ export function setupRoutes(app: FastifyInstance, link: DeviceLink) {
     const user = await requireUser(req), device = await requireOwned<Device>(user.id, 'devices', idOf(req), COLS, true);
     const row = await saved(device.id), build = row && parseBuild({ board: row.board, parts: row.parts, telemetryMs: row.telemetry_ms });
     if (!build) throw new HttpError(400, 'Choose the board and the wiring first.');
-    return { files: [{ name: 'echo-universal.ino', content: await readFile(new URL('../../../../firmware/echo-universal/echo-universal.ino', import.meta.url), 'utf8') }, { name: 'echo_build.h', content: buildHeader(build) }] };
+    return { files: [{ name: 'echo-universal.ino', content: await readFile(firmwareFile('echo-universal/echo-universal.ino'), 'utf8') }, { name: 'echo_build.h', content: buildHeader(build) }] };
   });
 
   app.post('/api/devices/:id/build/uploaded', async req => {

@@ -1,0 +1,36 @@
+[build]
+  command = "npm run build:online"
+  publish = "apps/web/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[server]
+  path = "/api/*"
+  # Never pack settings or keys, also when deploying from a computer that has them.
+  includedFiles = ["firmware/**", "!firmware/**/echo_config.h", "!.env", "!.env.*", "!.arduino/**", "!backups/**"]
+
+# The web app has its own addresses (/rooms/...). Real files and /api come first.
+[[redirects]]
+  from = "/rooms/*"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/devices/*"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/:page"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

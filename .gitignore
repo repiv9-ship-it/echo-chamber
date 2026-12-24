@@ -11,10 +11,12 @@ _legacy/
 backups/
 
 .arduino/
-.vercel/
+.netlify/
 # working notes and personal files
 docs/DEVLOG.md
 docs/AUDIT.md
 tools/_*
 *.pptx
 /echo/
+teacher-account.txt
+apps/server/netlify/

@@ -8,6 +8,7 @@ import { deviceStatus } from '../lib/format';
 import { Icon } from './icons';
 import { CriticalAlarm } from './CriticalAlarm';
 import { useLive } from '../lib/live';
+import { simulated } from '../lib/simulations';
 
 interface NavItem { to: string; label: string; icon: string; end?: boolean; badge?: 'alerts' | 'cases'; also?: string }
 const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
@@ -37,6 +38,7 @@ export function Shell() {
   const ws = useWorkspace();
   const { session } = useAuth();
   const deaf = useLive();
+  const canTest = simulated(ws.org, ws.devices).length > 0;
   const loc = useLocation();
   const openCount = ws.incidents.length;
   const critical = ws.incidents.some(i => i.severity === 'critical');
@@ -66,6 +68,7 @@ export function Shell() {
             </span>
           </div>
         )}
+        {canTest && <NavLink to="/test" className="btn primary test-btn"><Icon name="play" size={16} />Test</NavLink>}
         <nav className="nav">
           {NAV_GROUPS.map(g => <div key={g.title} className="nav-group" role="group" aria-label={g.title || undefined}>
             {g.title && <div className="nav-section">{g.title}</div>}
@@ -111,6 +114,7 @@ export function Shell() {
               <span className="user-meta"><strong className="ellipsis">{name}</strong><small>{ws.org?.name} · {ws.role}</small></span>
               <span className={`dot ${ws.live ? 'online' : 'offline'}`} />
             </NavLink>
+            {canTest && <NavLink to="/test" className="btn primary test-btn" onClick={() => setMore(false)}><Icon name="play" size={16} />Test</NavLink>}
             <div className="sheet-grid">
               {NAV.filter(n => !MOBILE_TABS.some(t => t.to === n.to)).map(n => (
                 <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive ? 'active' : '')} onClick={() => setMore(false)}>

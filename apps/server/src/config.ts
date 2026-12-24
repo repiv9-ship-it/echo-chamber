@@ -1,8 +1,9 @@
 import { config as loadEnv } from 'dotenv';
 import { existsSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { ROOT } from './root.ts';
 
-const rootEnv = fileURLToPath(new URL('../../../.env', import.meta.url));
+const rootEnv = join(ROOT, '.env');
 if (existsSync(rootEnv)) loadEnv({ path: rootEnv, quiet: true });
 
 const str = (k: string, d = '') => (process.env[k] ?? d).trim();
@@ -20,8 +21,8 @@ export const config = {
   supabaseUrl: str('SUPABASE_URL'),
   supabasePublishableKey: str('SUPABASE_PUBLISHABLE_KEY') || str('SUPABASE_ANON_KEY'),
   supabaseServiceKey: str('SUPABASE_SERVICE_ROLE_KEY') || str('SUPABASE_SECRET_KEY'),
-  /** No permanent server (Vercel): devices are listened to only while somebody has the app open. */
-  onDemand: Boolean(process.env.VERCEL),
+  /** No permanent server (online, online.ts): devices are listened to only while somebody has the app open. */
+  onDemand: process.env.ON_DEMAND === 'true',
   apiPort: num('API_PORT', 8787),
   apiHost: str('API_HOST', '127.0.0.1'),
   webOrigin: str('WEB_ORIGIN', 'http://localhost:5173'),
@@ -74,10 +75,10 @@ export const config = {
   arduino: {
     cli: str('ARDUINO_CLI'),
     /** Extra libraries and finished programs are kept here. */
-    dir: fileURLToPath(new URL('../../../.arduino', import.meta.url))
+    dir: join(ROOT, '.arduino')
   },
   telemetryRetentionDays: num('TELEMETRY_RETENTION_DAYS', 90),
-  webDist: fileURLToPath(new URL('../../web/dist', import.meta.url))
+  webDist: join(ROOT, 'apps/web/dist')
 };
 
 export function assertConfig() {

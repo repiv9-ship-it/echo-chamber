@@ -24,6 +24,7 @@ const Monitoring = lazy(() => import('./pages/Monitoring'));
 const Incidents = lazy(() => import('./pages/Incidents'));
 const Assistant = lazy(() => import('./pages/Assistant'));
 const Reports = lazy(() => import('./pages/Reports'));
+const TestPage = lazy(() => import('./pages/Test'));
 const Settings = lazy(() => import('./pages/Settings'));
 const AccessPage = lazy(() => import('./pages/Access').then(m => ({ default: m.AccessPage })));
 
@@ -62,6 +63,7 @@ function App() {
           <Route path="assistant" element={<Assistant />} />
           <Route path="access" element={<AccessPage />} />
           <Route path="reports" element={<Reports />} />
+          <Route path="test" element={<TestPage />} />
           <Route path="settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

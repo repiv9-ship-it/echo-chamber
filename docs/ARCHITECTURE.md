@@ -149,13 +149,14 @@ Deterministic and server side. The AI never decides alerts.
 | AI | Server-side key, tools scoped to the workspace, chat history limited to the same user, output labelled, threshold suggestions need explicit approval. |
 | Audit | `activity_log` written by triggers (sites, rooms, devices, rules, incident transitions) and by the API (device registration, secret rotation, deletion, reports). |
 
-## Running online (Vercel)
+## Running online (Netlify)
 
-`tools/build-vercel.mjs` turns the web app into static files and the API into one function (`apps/server/src/vercel.ts`).
-A function only lives while it answers a request, so the web app keeps `GET /api/live` open (`routes/live.ts`,
-`lib/live.ts`) and the server listens to the broker as long as at least one such request is open.
+`tools/build-online.mjs` builds the web app into static files and the API into one file, which Netlify runs as a server
+(`apps/server/src/online.ts`). That server starts with the first request and sleeps a few minutes after the last one, so the
+web app keeps `GET /api/live` open (`routes/live.ts`, `lib/live.ts`) and the server listens to the broker as long as at least
+one such request is open. `netlify.toml` keeps settings and keys out of what is uploaded.
 
 Several servers can share one database (online and a computer). `live.ts` lets only the holder of the lease in `server_lease`
 record; the others wait and take over within seconds when it stops, or 20 s after it disappears. After a time when nobody
 listened, silent devices get their normal time to answer before they count as offline, and no security case is opened for it.
-Commands to a device still work then: the function opens a short connection to the broker for each.
+Commands to a device still work then: the server opens a short connection to the broker for each.

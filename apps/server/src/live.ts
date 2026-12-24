@@ -4,7 +4,7 @@
  * With an external broker every running server sees every message. The lease in `server_lease` lets one of them record;
  * the others wait and take over when it stops. The built-in broker needs no lease: devices connect to that server only.
  *
- * Online (Vercel) there is no permanent server, so it runs only while somebody has the app open: see routes/live.ts.
+ * Online (Netlify) there is no permanent server, so it runs only while somebody has the app open: see routes/live.ts.
  */
 import { randomBytes } from 'node:crypto';
 import type { EngineLog } from './engine.ts';
