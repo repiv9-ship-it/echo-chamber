@@ -8,8 +8,8 @@ phone, and answers questions with an AI assistant.
 |---|---|
 | **Made by** | **Ahmed Zouaghi** and **Mira Brahmi** |
 | **Project** | ESP32 IoT course project |
-| **Online app** | <!--APP-->_being set up_<!--/APP--> |
-| **Simulation (Wokwi)** | <!--WOKWI-->_being set up_<!--/WOKWI--> |
+| **Online app** | <!--APP-->_coming soon_<!--/APP--> |
+| **Simulation (Wokwi)** | [Open the simulation](https://wokwi.com/projects/484307935386131457) and press ▶ |
 | **Schematics** | [PDF](docs/schematics/schematics.pdf) · [wiring](docs/schematics/wiring.svg) · [architecture](docs/schematics/architecture.svg) |
 
 ![System architecture](docs/schematics/architecture.png)
@@ -31,7 +31,7 @@ You need [Node.js](https://nodejs.org) 22 and a free [Supabase](https://supabase
 **1. Install**
 
 ```
-git clone <address of this repository>
+git clone https://github.com/repiv9-ship-it/echo-chamber.git
 cd echo-chamber
 npm install
 ```
@@ -85,7 +85,7 @@ Other boards: [docs/BOARDS.md](docs/BOARDS.md).
 apps/web          Web app: React, three.js (3D), charts
 apps/server       API, MQTT, alert engine, access control, AI
 packages/shared   Rules used by both: sensors, topics, alerts, boards
-firmware          ESP32 programs and the Wokwi diagram
+firmware          ESP32 programs, and wokwi-demo: the files of the Wokwi simulation
 supabase          Database: tables, access rules, setup.sql
 tools             Simulator, live test, build scripts
 docs              Architecture, wiring, boards, Wokwi
